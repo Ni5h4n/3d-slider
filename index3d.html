@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Final Full Bleed 3D Marquee</title>
+  <style>
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      background-color: #111;
+      overflow: hidden;
+      /* KEY: The body becomes the 3D viewing scene */
+      perspective: 1200px;
+    }
+
+    .slider {
+      width: 100vw;
+      height: 400px;
+      position: relative;
+      /* KEY: Rotate the entire container and preserve its 3D nature */
+      transform-style: preserve-3d;
+      transform: rotateY(30deg);
+    }
+
+    .slide {
+      position: absolute;
+      width: 400px;
+      height: auto;
+      top: 0;
+      /* The animation is now on the slide itself */
+      animation: slide 21s linear infinite;
+
+    }
+
+    .slide img {
+      width: 100%;
+      height: 500px;
+      object-fit: cover;
+      border-radius: 8px;
+
+    }
+
+    /* KEY: Staggering the start time of each slide's animation */
+   .slide:nth-child(1) { animation-delay: 0s; }
+        .slide:nth-child(2) { animation-delay: -3s; }
+        .slide:nth-child(3) { animation-delay: -6s; }
+        .slide:nth-child(4) { animation-delay: -9s; }
+        .slide:nth-child(5) { animation-delay: -12s; }
+        .slide:nth-child(6) { animation-delay: -15s; }
+        .slide:nth-child(7) { animation-delay: -18s; }
+
+    /* The new keyframe moves a single slide across the entire container */
+    @keyframes slide {
+      0% {
+        /* Start just off-screen to the right */
+        transform: translateX(140vw);
+      }
+
+      100% {
+        /* End far off-screen to the left */
+        transform: translateX(-1000px);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="slider">
+     <div class="track-container">
+    <div class="slide-track">
+       <div class="slide"><img src="Commercial-1.avif"></div>
+    <div class="slide"><img src="Commercial-3.avif"></div>
+    <div class="slide"><img src="Commercial-2.avif"></div>
+    <div class="slide"><img src="lady.avif"></div>
+    <div class="slide"><img src="Residential-1.avif"></div>
+    <div class="slide"><img src="Residential-2.avif"></div>
+    <div class="slide"><img src="Residential-3.avif"></div>
+  </div>
+  </div>
+
+</body>
+
+</html>
